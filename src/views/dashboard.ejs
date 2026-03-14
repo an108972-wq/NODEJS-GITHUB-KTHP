@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vali Đồ Dùng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm custom-navbar no-print">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#"> TravelMate</a>
+        </div>
+    </nav>
+
+    <div class="category-menu shadow-sm no-print">
+        <div class="container d-flex justify-content-center gap-4" id="filter-menu">
+            <a href="#" class="filter-btn active" data-category="all">TẤT CẢ</a>
+            <a href="#" class="filter-btn" data-category="Cá nhân">CÁ NHÂN</a>
+            <a href="#" class="filter-btn" data-category="Công nghệ">CÔNG NGHỆ</a>
+            <a href="#" class="filter-btn" data-category="Quần áo">QUẦN ÁO</a>
+            <a href="#" class="filter-btn" data-category="Giấy tờ">GIẤY TỜ</a>
+        </div>
+    </div>
+
+    <div class="container main-content mt-4 mb-5">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold title-color m-0">Vali Đồ Dùng Của Tôi</h2>
+            <button onclick="window.print()" class="btn btn-success rounded-pill fw-bold shadow-sm no-print">
+                In / Lưu PDF
+            </button>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4 mb-4 no-print" style="border-radius: 16px;">
+            <form action="/items/add" method="POST" class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" name="name" class="form-control form-control-lg bg-light border-0" placeholder="Tên đồ dùng..." required>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" name="image" class="form-control form-control-lg bg-light border-0" placeholder="Link ảnh (Tùy chọn)">
+                </div>
+                <div class="col-md-2">
+                    <select name="category" class="form-select form-select-lg bg-light border-0">
+                        <option value="Cá nhân">Cá nhân</option>
+                        <option value="Công nghệ">Công nghệ</option>
+                        <option value="Quần áo">Quần áo</option>
+                        <option value="Giấy tờ">Giấy tờ</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Thêm Đồ</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card border-0 shadow-sm p-3" style="border-radius: 16px;">
+            <ul class="list-group list-group-flush" id="item-list">
+                <% if (!items || items.length === 0) { %>
+                    <div class="text-center py-5 no-print" id="empty-message">
+                        <h5 class="text-muted">Vali của bạn đang trống!</h5>
+                    </div>
+                <% } else { %>
+                    <% items.forEach(item => { %>
+                        <li class="list-group-item item-row d-flex justify-content-between align-items-center py-3 border-bottom <%= item.checked ? 'bg-light' : '' %>" data-category="<%= item.category || 'Cá nhân' %>">
+                            
+                            <div class="d-flex align-items-center gap-3">
+                                <form action="/items/toggle/<%= item.id %>" method="POST" class="m-0 no-print">
+                                    <input class="form-check-input fs-4 cursor-pointer" type="checkbox" onChange="this.form.submit()" <%= item.checked ? 'checked' : '' %>>
+                                </form>
+
+                                <img src="<%= item.image %>" alt="item" class="rounded-3 object-fit-cover shadow-sm <%= item.checked ? 'opacity-50' : '' %>" width="60" height="60">
+                                
+                                <div>
+                                    <h5 class="mb-1 fw-bold <%= item.checked ? 'text-decoration-line-through text-muted' : 'text-dark' %>"><%= item.name %></h5>
+                                    <span class="badge <%= item.checked ? 'bg-secondary' : 'bg-info' %> bg-opacity-10 <%= item.checked ? 'text-secondary' : 'text-info' %> px-3 py-2 rounded-pill border">
+                                        <%= item.category || 'Cá nhân' %>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <form action="/items/delete/<%= item.id %>" method="POST" class="m-0 no-print">
+                                <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 py-2 fw-bold">Xóa</button>
+                            </form>
+                        </li>
+                    <% }) %>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="bg-white text-center py-3 text-muted border-top mt-auto no-print">
+        <p class="mb-0 fs-6">© 2026 TravelMate - Quản lý hành lý thông minh</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.item-row');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault(); 
+
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const selectedCategory = this.getAttribute('data-category');
+
+                    items.forEach(item => {
+                        const itemCategory = item.getAttribute('data-category');
+                        
+                        if (selectedCategory === 'all' || selectedCategory === itemCategory) {
+                            item.classList.remove('d-none');
+                            item.classList.add('d-flex');
+                        } else {
+                            item.classList.remove('d-flex');
+                            item.classList.add('d-none');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

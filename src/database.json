@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "$2b$10$K7rkFIo3.51MbQJipvmFGuCjCtBlajdlIbkcwoxYWdV6p7vQLM5gS"
+    },
+    {
+      "username": "PHAN THANH AN",
+      "password": "$2b$10$iXIWssqo1qmD9n67GV02yuS7g9o.47EEulLMIoqdJv0iDlAGqyJQG"
+    },
+    {
+      "username": "Đặng Ngọc Nhớ",
+      "password": "$2b$10$HPOnyVryvBmNncdQIEqmdOWxVRjDKDy2xjoLtZ1V4IrUSc13v5e6S"
+      },
+    {
+      "username": "Đặng Ngọc Nhớ",
+      "password": "$2b$10$Xk1ytKNUtSfP9K.gmwvHCuDjBxEbgKogWAouuv1be5peUCWv3FdWq"
+    }
+    
+  ],
+  "items": [
+    {
+      "id": "1772848922677",
+      "name": "Bàn Chải",
+      "category": "Cá nhân",
+      "image": "https://i-cf65.ch-static.com/content/dam/cf-consumer-healthcare/sensodyne-v3/vi_VN/vietnam-images/images/Sensitive-Extra-Soft-TB-Horizontal_940x333.jpg?auto=format",
+      "checked": false
+    },
+    {
+      "id": "1772849268736",
+      "name": "máy tính",
+      "category": "Công nghệ",
+      "image": "https://maytinhanphat.vn/img/p/bo-dell-i5-8400-ram-16g-ssd-256g-man-22-p4242.jpg",
+      "checked": false
+    },
+    {
+      "id": "1772850593354",
+      "name": "căn cước công dân",
+      "category": "Giấy tờ",
+      "image": "https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/2024_4_1_638475805127274728_the-can-cuoc-cong-dan-gan-chip-co-nhung-tien-ich-nao.jpg",
+      "checked": false
+    },
+    {
+      "id": "1772850724150",
+      "name": "áo lạnh",
+      "category": "Quần áo",
+      "image": "https://www.elleman.vn/wp-content/uploads/2017/12/05/ao-khoa-nam-ELLE-Man-1.jpg",
+      "checked": false
+    },
+    {
+      "id": "1773397967169",
+      "name": "Aó",
+      "category": "Quần áo",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmh6hIiZEc1xGV-uHWBRgJv2Fp-LarRc6hwQ&s",
+      "checked": false
+    }
+  ]
+}
